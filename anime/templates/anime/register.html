@@ -1,0 +1,40 @@
+{% extends 'anime/base.html' %}
+
+{% block content %}
+<h2>Регистрация</h2>
+<form method="post">
+    {% csrf_token %}
+
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            <strong>Ошибка!</strong> Проверьте правильность полей:
+            <ul>
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <div class="mb-3">
+        <label>Логин</label>
+        {{ form.username }}
+        <small class="text-muted">Обязательное поле. Не более 16 символов латинского алфавита или цифр без спец знаков.</small>
+    </div>
+
+    <div class="mb-3">
+        <label>Пароль</label>
+        {{ form.password1 }}
+        <small class="text-muted">Пароль не должен быть слишком простым и состоять минимум из 8 символов.</small>
+    </div>
+
+    <div class="mb-3">
+        <label>Подтверждение пароля</label>
+        {{ form.password2 }}
+    </div>
+
+    <button type="submit" class="btn btn-success">Зарегистрироваться</button>
+</form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'anime/base.html' %}
+
+{% block content %}
+<h1 class="mb-4">📺 Добавленные аниме</h1>
+<div class="row">
+    {% for anime in anime_list %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ anime.title }}</h5>
+                <p class="card-text">
+                    <strong>Жанр:</strong> {{ anime.genre }}<br>
+                    <strong>Сезон:</strong> {{ anime.season }}<br>
+                    <strong>Студия:</strong> {{ anime.studio }}<br>
+                    <strong>Рейтинг:</strong> {{ anime.age_rating }}<br>
+                    <strong>Статус:</strong>
+                    {% if anime.is_available %} ✅ Доступно онлайн {% else %} ❌ Недоступно {% endif %}<br>
+                    <small class="text-muted">Добавил: {{ anime.added_by.username }}</small>
+                </p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Пока нет аниме. Добавь первое!</p>
+    {% endfor %}
+</div>
+{% endblock %}
